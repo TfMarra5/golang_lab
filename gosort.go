@@ -1,13 +1,14 @@
-// Name Surname StudentID
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
-
+// Thomas Fernandes Araujo, 251ADB193
+// Resources used: OpenAI ChatGPT (implementation guidance), W3Schools, Coddy, and A Tour of Go.
 package main
+
+import "sync"
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
-	StudentName    = "Name"
-	StudentSurname = "Surname"
-	StudentID      = "StudentID"
+	StudentName    = "Thomas"
+	StudentSurname = "FernandesAraujo"
+	StudentID      = "251ADB193"
 )
 
 // Do not import "sort" or "slices" in this file. Sorting of chunks is done by
@@ -95,7 +96,18 @@ func MergeAll(chunks [][]int) []int {
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
-	// TODO
+	var wg sync.WaitGroup
+
+	for _, chunk := range chunks {
+		wg.Add(1)
+
+		go func(chunk []int) {
+			defer wg.Done()
+			sortFn(chunk)
+		}(chunk)
+	}
+
+	wg.Wait()
 }
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
