@@ -16,8 +16,22 @@ const (
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
-	// TODO
-	return 0
+	if n <= 0 {
+		return 4
+	}
+
+	chunks := 1
+	for chunks < n/chunks {
+		chunks++
+	}
+	if chunks*chunks < n {
+		chunks++
+	}
+	if chunks < 4 {
+		chunks = 4
+	}
+
+	return chunks
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
