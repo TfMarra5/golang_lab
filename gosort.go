@@ -1,4 +1,4 @@
-// Thomas Fernandes Araujo, 251ADB193
+// Thomas FernandesAraujo 251ADB193
 // Resources used: OpenAI ChatGPT (implementation guidance), W3Schools, Coddy, and A Tour of Go.
 package main
 
