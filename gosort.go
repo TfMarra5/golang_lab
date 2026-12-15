@@ -2,7 +2,12 @@
 // Resources used: OpenAI ChatGPT (implementation guidance), W3Schools, Coddy, and A Tour of Go.
 package main
 
-import "sync"
+import (
+	"fmt"
+	"strconv"
+	"strings"
+	"sync"
+)
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
@@ -122,6 +127,22 @@ func ConcurrentSort(nums []int) []int {
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	lines := strings.Split(text, "\n")
+	numbers := make([]int, 0)
+
+	for i, line := range lines {
+		line = strings.TrimSpace(line)
+		if line == "" {
+			continue
+		}
+
+		number, err := strconv.Atoi(line)
+		if err != nil {
+			return nil, fmt.Errorf("invalid integer on line %d: %w", i+1, err)
+		}
+
+		numbers = append(numbers, number)
+	}
+
+	return numbers, nil
 }
