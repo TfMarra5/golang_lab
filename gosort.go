@@ -26,18 +26,22 @@ func ChunkCount(n int) int {
 		return 4
 	}
 
-	chunks := 1
-	for chunks < n/chunks {
-		chunks++
-	}
-	if chunks*chunks < n {
-		chunks++
-	}
-	if chunks < 4 {
-		chunks = 4
+	low, high := 1, n
+	for low < high {
+		mid := low + (high-low)/2
+		quotient := n / mid
+
+		if mid < quotient || (mid == quotient && n%mid != 0) {
+			low = mid + 1
+		} else {
+			high = mid
+		}
 	}
 
-	return chunks
+	if low < 4 {
+		low = 4
+	}
+	return low
 }
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
